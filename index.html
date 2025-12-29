@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just For You 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px 30px; /* vertical ok, horizontal controlled */
+      border-radius: 25px;
+      text-align: center;
+      width: 520px;          /* 🔥 horizontal width increased */
+      max-width: 90%;        /* mobile safe */
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      color: #ff3e6c;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #444;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .big-heart {
+      font-size: 55px;
+      margin: 15px 0;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff4b7d, #ff2f63);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255,75,125,0.4);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(255,75,125,0.6);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s">❤</div>
+  <div class="heart" style="left:30%; animation-delay:1s">❤</div>
+  <div class="heart" style="left:50%; animation-delay:2s">❤</div>
+  <div class="heart" style="left:70%; animation-delay:3s">❤</div>
+  <div class="heart" style="left:90%; animation-delay:4s">❤</div>
+
+  <div class="card">
+    <h4><i>Hey Haseena </i></h4>
+    <h1>AMNA ANSARI💕</h1>
+    <h2>This is just for you</h2>
+
+    <div class="big-heart">❤️</div>
+
+    <p>
+        My Dear Mohtarma 🌸💗<br>
+        Happy Birthday. Your presence brings warmth, and your smile makes moments brighter.<br><br>
+      <strong>Do you even know how cute you are?💕</strong><br>
+      
+    </p>
+
+    <button onclick="measureCuteness()">Click here to measure your cuteness 💕</button>
+
+    <div class="footer">Made with 💖 just for you Mohtarma
+        <h6>from: sir jee </h6>
+    </div>
+
+    <button style="margin-top:15px" onclick="showMessage()">A little paragraph for you 💌</button>
+
+    <p id="secretText" style="display:none; margin-top:20px; font-style:italic"></p>
+  </div>
+
+  <script>
+    function measureCuteness() {
+      alert(
+  `Measuring your cuteness… 🧮💗
+  
+  Error ❌
+  Cuteness is overloaded 😳💖
+  Result cannot be measured because it exceeds all limits 💕`
+      );
+    }
+  
+    const message = `💕🌸تیری صورت سے ہے عالم میں بہاروں کو ثبات
+                  تیری آنکھوں کے سوا دنیا میں رکھا کیا ہے👁️✨
+                    
+                Chehra ik phool ki tarah shadab hai
+                Chehra uska hai ya koyi mahtaab hai
+                Chehra jaise ghazal,chehra jaan-e-ghazal
+                Chehra jaise kali, chehra jaise kanwal
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  `
+  
+
+                  
+    ;
+  
+    let index = 0;
+  
+    function showMessage() {
+      const p = document.getElementById("secretText");
+      p.style.display = "block";
+  
+      if (index < message.length) {
+        if (message[index] === "\n") {
+          p.innerHTML += "<br>";
+        } else {
+          p.innerHTML += message[index];
+        }
+        index++;
+        setTimeout(showMessage, 50);
+      }
+    }
+  </script>
+  
+</body>
+</html>
